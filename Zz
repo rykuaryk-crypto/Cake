@@ -1,11 +1,74 @@
-{
-  "name": "liquid-proxy",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "start": "node proxy.js"
-  },
-  "dependencies": {
-    "node-fetch": "^3.3.2"
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Proxy Browser</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    .bar {
+      display: flex;
+      padding: 10px;
+      background: #222;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 14px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background: #4caf50;
+      color: white;
+    }
+
+    iframe {
+      width: 100%;
+      height: calc(100vh - 50px);
+      border: none;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <input id="urlInput" placeholder="Enter URL or search..." />
+    <button onclick="go()">Go</button>
+  </div>
+
+  <iframe id="proxyFrame"></iframe>
+
+  <script>
+    function normalizeUrl(input) {
+      if (input.startsWith("http")) return input;
+      if (input.includes(".")) return "https://" + input;
+      return "https://www.google.com/search?q=" + encodeURIComponent(input);
+    }
+
+    function go() {
+      const input = document.getElementById("urlInput").value.trim();
+      if (!input) return;
+
+      const url = normalizeUrl(input);
+
+      // NOTE: this assumes you actually have a /proxy backend
+      document.getElementById("proxyFrame").src =
+        "/proxy?url=" + encodeURIComponent(url);
+    }
+  </script>
+
+</body>
+</html>
